@@ -9,7 +9,6 @@ permissions:
 jobs:
   extract:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -17,8 +16,9 @@ jobs:
       - name: Extract website ZIP
         run: |
           set -e
-          test -f SOUQNA-WEB.zip
-          unzip -o SOUQNA-WEB.zip -d .
+          ZIP_FILE="souqna-dec-20-2026-12-08-39-pm (1).zip"
+          test -f "$ZIP_FILE"
+          unzip -o "$ZIP_FILE" -d .
           test -f web/package.json
 
       - name: Save website files
