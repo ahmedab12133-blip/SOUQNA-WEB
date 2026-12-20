@@ -1,31 +1,19 @@
-name: Extract SOUQNA Website
+ahmedab12133-blip
+SOUQNA-WEB
+Repository navigation
+Code
+Issues
+Pull requests
+SOUQNA-WEB
+/souqna-dec-20-2026-12-08-39-pm (1).zip
+ahmedab12133-blip
+ahmedab12133-blip
+41 minutes ago
+15 MB
 
-on:
-  workflow_dispatch:
+Code
 
-permissions:
-  contents: write
+Blame
+View raw
+(Sorry about that, but we can’t show files that are this big right now.)
 
-jobs:
-  extract:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Extract website
-        run: |
-          set -eux
-          ZIP_FILE="souqna-dec-20-2026-12-08-39-pm (1).zip"
-          ls -la
-          test -f "$ZIP_FILE"
-          unzip -o "$ZIP_FILE" -d .
-          find . -maxdepth 3 -name package.json
-          test -f web/package.json
-
-      - name: Save files
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add web/
-          git commit -m "Extract SOUQNA website" || true
-          git push
