@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --souqna-navy: #07223b;
+  --souqna-navy-mid: #0b2e4e;
+  --souqna-emerald: #0e6b47;
+  --souqna-emerald-bright: #178a6d;
+  --souqna-gold: #d9a93e;
+  --souqna-gold-deep: #b88424;
+  --souqna-gold-light: #f1d487;
+  --souqna-canvas: #f4f6f5;
+  --souqna-surface: #ffffff;
+  --souqna-tile: #f4f7fa;
+  --souqna-border: #e5ebf0;
+}
+
+html {
+  direction: rtl;
+  font-family: 'IBM Plex Sans Arabic', 'Cairo', system-ui, sans-serif;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--souqna-canvas);
+  color: var(--souqna-navy);
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: 'Cairo', system-ui, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Luxury gold primary button gradient matching the reference */
+.btn-gold {
+  background: linear-gradient(135deg, #ecc564 0%, #d8a538 55%, #c58e22 100%);
+  color: #07223b;
+  transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+}
+
+.btn-gold:hover {
+  filter: brightness(1.04);
+  box-shadow: 0 8px 22px -6px rgba(201, 149, 43, 0.52);
+  transform: translateY(-1px);
+}
+
+.btn-gold:active {
+  transform: translateY(0);
+}
+
+/* Subtle section heading gold dash */
+.section-dash {
+  display: inline-block;
+  width: 14px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #e5bc5b, #c4922b);
+}
+
+/* Soft ivory architectural background inside the category panel */
+.categories-sheet {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(252, 253, 252, 0.94) 100%);
+  border: 1px solid rgba(7, 34, 59, 0.05);
+}
+
+/* Smooth fade-up entrance */
+@keyframes souqnaFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: souqnaFadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up {
+    animation: none;
+  }
+}
