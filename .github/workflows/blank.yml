@@ -13,12 +13,14 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract website ZIP
+      - name: Find and extract ZIP
         run: |
-          set -e
-          ZIP_FILE="souqna-dec-20-2026-12-08-39-pm (1).zip"
-          test -f "$ZIP_FILE"
+          set -eux
+          ZIP_FILE="$(find . -maxdepth 1 -type f -name '*.zip' | head -n 1)"
+          test -n "$ZIP_FILE"
+          echo "Found: $ZIP_FILE"
           unzip -o "$ZIP_FILE" -d .
+          find . -maxdepth 3 -name package.json
           test -f web/package.json
 
       - name: Save website files
@@ -26,7 +28,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add web/
-          if ! git diff --cached --quiet; then
-            git commit -m "Extract SOUQNA website"
-            git push
-          fi
+          git commit -m "Extract SOUQNA website" || true
+          git push
